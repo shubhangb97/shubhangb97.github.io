@@ -26,9 +26,9 @@
         content="Semantic Attribute Gradients from Frozen MLLMs for Visual Embeddings." />
     <meta name="twitter:image" content="https://shubhangb97.github.io/saga/img/teaser.png" />
 
-    <!-- Favicon: tiny inline SVG (indigo 'S') -->
+    <!-- Favicon: tiny inline SVG (navy 'S') -->
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2313294B'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial,sans-serif' font-weight='700' fill='%23FF5F05' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,39 +38,51 @@
         rel="stylesheet">
 
     <style>
-        /* ===================== Theme tokens ===================== */
+        /* ===================== Theme tokens (poster palette: navy + Illinois orange) ===================== */
         :root {
             --bg: #ffffff;
-            --bg-soft: #f6f7fb;
+            --bg-soft: #f5f7fa;
             --bg-elev: #ffffff;
-            --text: #14161c;
+            --text: #13294b;
             --text-soft: #4a5160;
-            --text-faint: #8a91a1;
+            --text-faint: #6b7280;
             --border: #e6e8ef;
             --border-strong: #d3d7e0;
-            --accent: #4f46e5;
-            --accent-soft: #eef0fe;
-            --accent-2: #0ea5e9;
+            --orange: #ff5f05;
+            --orange-soft: #ffeee2;
+            --blue-soft: #dce8f7;
+            --link: #1d58a7;
+            --btn-bg: #13294b;
+            --btn-ink: #ffffff;
+            --pill-bg: #13294b;
+            --seg2: #13294b;
+            --seg2-ink: #ffffff;
             --good: #16a34a;
             --bad: #dc2626;
-            --shadow: 0 1px 2px rgba(20, 22, 28, .04), 0 8px 24px rgba(20, 22, 28, .06);
-            --shadow-lg: 0 12px 40px rgba(20, 22, 28, .12);
+            --shadow: 0 1px 2px rgba(19, 41, 75, .04), 0 8px 24px rgba(19, 41, 75, .07);
+            --shadow-lg: 0 12px 40px rgba(19, 41, 75, .14);
             --radius: 16px;
             --maxw: 980px;
         }
 
         html[data-theme="dark"] {
-            --bg: #0c0d12;
-            --bg-soft: #131520;
-            --bg-elev: #161823;
-            --text: #eef0f6;
-            --text-soft: #b6bccb;
-            --text-faint: #7d8499;
-            --border: #242636;
-            --border-strong: #313347;
-            --accent: #8b8bff;
-            --accent-soft: #1c1d36;
-            --accent-2: #38bdf8;
+            --bg: #0b1220;
+            --bg-soft: #111a2c;
+            --bg-elev: #141f33;
+            --text: #eef1f7;
+            --text-soft: #b6bfcf;
+            --text-faint: #8a94a8;
+            --border: #22304a;
+            --border-strong: #2f405e;
+            --orange: #ff7a2e;
+            --orange-soft: #2b1c12;
+            --blue-soft: #1c2a44;
+            --link: #8fb8f0;
+            --btn-bg: #ff7a2e;
+            --btn-ink: #0b1220;
+            --pill-bg: #22355a;
+            --seg2: #9dbdeb;
+            --seg2-ink: #0b1220;
             --good: #4ade80;
             --bad: #f87171;
             --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
@@ -98,7 +110,7 @@
         }
 
         a {
-            color: var(--accent);
+            color: var(--link);
             text-decoration: none;
         }
 
@@ -110,6 +122,10 @@
             max-width: var(--maxw);
             margin: 0 auto;
             padding: 0 22px;
+        }
+
+        .wrap.wide {
+            max-width: 1240px;
         }
 
         section {
@@ -132,8 +148,15 @@
             width: 9px;
             height: 22px;
             border-radius: 4px;
-            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            background: var(--orange);
             display: inline-block;
+        }
+
+        h3.sub-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            margin: 38px 0 4px;
         }
 
         .lead {
@@ -171,12 +194,16 @@
             gap: 9px;
         }
 
+        .brand:hover {
+            text-decoration: none;
+        }
+
         .brand .dot {
             width: 11px;
             height: 11px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            box-shadow: 0 0 0 4px var(--accent-soft);
+            background: var(--orange);
+            box-shadow: 0 0 0 4px var(--orange-soft);
         }
 
         .nav-links {
@@ -201,16 +228,12 @@
         }
 
         .nav-links a.nav-cta {
-            color: #fff;
-            background: var(--accent);
-        }
-
-        html[data-theme="dark"] .nav-links a.nav-cta {
-            color: #0c0d12;
+            color: var(--btn-ink);
+            background: var(--btn-bg);
         }
 
         .nav-links a.nav-cta:hover {
-            filter: brightness(1.07);
+            filter: brightness(1.12);
         }
 
         .theme-toggle {
@@ -271,41 +294,39 @@
             position: absolute;
             inset: -40% 0 auto 0;
             height: 420px;
-            background: radial-gradient(60% 60% at 50% 0%, var(--accent-soft) 0%, transparent 70%);
+            background: radial-gradient(60% 60% at 50% 0%, var(--blue-soft) 0%, transparent 70%);
             z-index: -1;
         }
 
         .badge {
             display: inline-block;
             font-size: .76rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: .06em;
             text-transform: uppercase;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+            color: var(--text);
+            background: var(--orange-soft);
+            border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
             padding: 5px 12px;
             border-radius: 999px;
             margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.1rem);
-            line-height: 1.08;
+            font-size: clamp(1.75rem, 4.3vw, 2.7rem);
+            line-height: 1.12;
             letter-spacing: -.03em;
             font-weight: 800;
-            margin: 0 0 10px;
+            max-width: 900px;
+            margin: 0 auto 14px;
         }
 
         .hero h1 .grad {
-            background: linear-gradient(120deg, var(--accent), var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--orange);
         }
 
         .hero .subtitle {
-            font-size: clamp(1rem, 2.4vw, 1.28rem);
+            font-size: clamp(1rem, 2.4vw, 1.22rem);
             color: var(--text-soft);
             font-weight: 500;
             max-width: 760px;
@@ -328,7 +349,7 @@
         }
 
         .authors sup {
-            color: var(--accent);
+            color: var(--text-soft);
             font-weight: 700;
         }
 
@@ -338,7 +359,6 @@
             margin: 6px 0 0;
         }
 
-        /* UIUC logo card */
         .venue-row {
             display: flex;
             flex-wrap: wrap;
@@ -428,13 +448,9 @@
         }
 
         .btn-primary {
-            background: var(--accent);
-            color: #fff;
+            background: var(--btn-bg);
+            color: var(--btn-ink);
             box-shadow: var(--shadow);
-        }
-
-        html[data-theme="dark"] .btn-primary {
-            color: #0c0d12;
         }
 
         .btn-primary:hover {
@@ -491,27 +507,254 @@
             margin-top: 30px;
         }
 
-        /* ===================== TL;DR / cards ===================== */
-        .tldr {
-            margin-top: 20px;
-            background: linear-gradient(180deg, var(--accent-soft), transparent);
-            border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-            border-radius: var(--radius);
-            padding: 20px 22px;
+        /* ===================== The pair: two birds and one table ===================== */
+        .pair-grid {
+            display: grid;
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+            gap: 26px;
+            align-items: center;
         }
 
-        .tldr h3 {
-            margin: 0 0 6px;
-            font-size: 1rem;
-            color: var(--accent);
-            letter-spacing: .02em;
+        @media (max-width: 800px) {
+            .pair-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
-        .tldr p {
+        .birds {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .bird img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .bird span {
+            display: block;
+            text-align: center;
+            font-weight: 700;
+            font-size: .92rem;
+            margin-top: 8px;
+        }
+
+        .attr-scroll {
+            overflow-x: auto;
+        }
+
+        table.attr {
+            width: 100%;
+            min-width: 440px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: .9rem;
+            text-align: center;
+        }
+
+        table.attr th,
+        table.attr td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        table.attr thead th {
+            background: var(--blue-soft);
+            color: var(--text);
+            font-weight: 700;
+            line-height: 1.25;
+            border-bottom: none;
+        }
+
+        table.attr thead th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        table.attr thead th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        table.attr thead th.sup {
+            background: #13294b;
+            color: #fff;
+            border-left: 2px solid var(--bg-elev);
+        }
+
+        table.attr tbody th {
+            font-weight: 700;
+        }
+
+        table.attr td.v {
+            font-weight: 700;
+            color: #13294b;
+            border-left: 2px solid var(--bg-elev);
+            border-bottom: 2px solid var(--bg-elev);
+        }
+
+        table.attr td.diff {
+            background: #ffa36c;
+        }
+
+        table.attr td.match {
+            background: #7cc4c5;
+        }
+
+        /* ===================== Method: figure + five steps ===================== */
+        .method-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+            gap: 26px;
+            align-items: center;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 980px) {
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .method-fig {
+            background: #fff;
+            padding: 12px;
+        }
+
+        .method-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .method-svg .veil {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+        }
+
+        .method-svg .veil.on {
+            opacity: .78;
+        }
+
+        .mbadge {
+            cursor: pointer;
+            outline: none;
+        }
+
+        .mbadge .in {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform .2s ease, opacity .2s ease;
+        }
+
+        .mbadge circle {
+            fill: #ff5f05;
+            stroke: #fff;
+            stroke-width: 6;
+        }
+
+        .mbadge text {
+            fill: #fff;
+            font: 700 44px 'Inter', 'Segoe UI', sans-serif;
+            text-anchor: middle;
+            dominant-baseline: central;
+            pointer-events: none;
+        }
+
+        .method-svg.has-active .mbadge .in {
+            opacity: .3;
+        }
+
+        .method-svg.has-active .mbadge.on .in {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .steps-hint {
+            color: var(--text-faint);
+            font-size: .84rem;
+            margin: 0 0 8px 4px;
+        }
+
+        ol.steps {
+            list-style: none;
             margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        ol.steps li {
+            display: grid;
+            grid-template-columns: 30px 1fr;
+            gap: 12px;
+            align-items: start;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background .15s, border-color .15s;
+        }
+
+        ol.steps li:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }
+
+        ol.steps li.on {
+            background: var(--orange-soft);
+            border-color: color-mix(in srgb, var(--orange) 45%, transparent);
+        }
+
+        ol.steps .n {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ff5f05;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            display: grid;
+            place-items: center;
+        }
+
+        ol.steps p {
+            margin: 2px 0 0;
+            font-size: .96rem;
+            line-height: 1.5;
+            color: var(--text-soft);
+        }
+
+        ol.steps p b {
             color: var(--text);
         }
 
+        .pills {
+            list-style: none;
+            padding: 0;
+            margin: 26px 0 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .pills {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pills li {
+            background: var(--pill-bg);
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            padding: 13px 14px;
+            border-radius: 12px;
+        }
+
+        /* ===================== Stats ===================== */
         .stat-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -537,10 +780,7 @@
             font-size: 1.9rem;
             font-weight: 800;
             letter-spacing: -.02em;
-            background: linear-gradient(120deg, var(--accent), var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--orange);
         }
 
         .stat .lbl {
@@ -549,49 +789,13 @@
             margin-top: 2px;
         }
 
-        /* method bullets */
-        .method-points {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 22px 0;
-        }
-
-        @media (max-width: 720px) {
-            .method-points {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .mp {
-            background: var(--bg-soft);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px 18px;
-        }
-
-        .mp .tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .8rem;
-            font-weight: 500;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .mp p {
-            margin: 0;
-            font-size: .94rem;
-            color: var(--text-soft);
-        }
-
         /* ===================== Results table ===================== */
         .table-scroll {
             overflow-x: auto;
             border: 1px solid var(--border);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            margin-top: 8px;
+            margin-top: 18px;
         }
 
         table.results {
@@ -634,7 +838,7 @@
         }
 
         table.results tbody tr.saga {
-            background: var(--accent-soft);
+            background: var(--orange-soft);
         }
 
         table.results tbody tr.saga td {
@@ -650,6 +854,124 @@
             color: var(--text-faint);
             font-size: .84rem;
             margin-top: 10px;
+        }
+
+        /* ===================== What helps: one gain bar ===================== */
+        .gain {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 14px;
+            max-width: 820px;
+        }
+
+        .gain-end {
+            line-height: 1.25;
+            font-size: .9rem;
+            color: var(--text-soft);
+            white-space: nowrap;
+        }
+
+        .gain-end b {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+
+        .gain-end.base {
+            text-align: right;
+        }
+
+        .gain-end.saga span {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .gain-bar {
+            flex: 1;
+            display: flex;
+            gap: 2px;
+            height: 48px;
+            min-width: 0;
+        }
+
+        .gain-bar .seg {
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .gain-bar .seg.grpo {
+            background: #ff5f05;
+            color: #fff;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .gain-bar .seg.kl {
+            background: var(--seg2);
+            color: var(--seg2-ink);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .gain-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 24px;
+            font-size: .9rem;
+            color: var(--text-soft);
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .gain-legend i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            margin-right: 8px;
+            vertical-align: -1px;
+        }
+
+        .gain-legend .k-grpo {
+            background: #ff5f05;
+        }
+
+        .gain-legend .k-kl {
+            background: var(--seg2);
+        }
+
+        @media (max-width: 560px) {
+            .gain-bar .seg {
+                font-size: 1rem;
+            }
+
+            .gain-end b {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* phones: the two end labels sit above the bar so the small segment keeps room for its number */
+        @media (max-width: 480px) {
+            .gain {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px 14px;
+            }
+
+            .gain-end.base {
+                text-align: left;
+            }
+
+            .gain-end.saga {
+                text-align: right;
+            }
+
+            .gain-bar {
+                order: 3;
+                flex: 0 0 100%;
+            }
         }
 
         /* ===================== BibTeX ===================== */
@@ -733,6 +1055,11 @@
                 transform: none;
                 transition: none;
             }
+
+            .method-svg .veil,
+            .mbadge .in {
+                transition: none;
+            }
         }
     </style>
 
@@ -752,7 +1079,11 @@
       "abstract": "Vision encoders for retrieval are typically trained with class-label supervision: each training pair reduces to a scalar that uniformly pushes the embedding apart or pulls it together, as if every visual attribute either differed or matched. A multimodal large language model (MLLM), shown the same pair, can articulate those attributes and use them to predict whether the images share a class. We propose SAGA, a framework that turns this language-grounded, attribute-aware perception into a training signal for the encoder itself. Specifically, we use Group Relative Policy Optimization (GRPO) to reward the MLLM for correct predictions on the vision encoder's tokens. Since correct predictions require those tokens to expose the specific attributes that differ or match between the pair, the gradient pushes the encoder to encode them, replacing the uniform pair-level scalar with attribute-resolved supervision. An auxiliary attention-distillation loss anchors the encoder's embedding to tokens the MLLM attended to, and a standard metric-learning loss shapes the embedding geometry for nearest-neighbour retrieval. The MLLM is frozen throughout and discarded at inference, matching the deployment cost of a metric-learning baseline. SAGA improves Recall@1 by 3 to 6 points over state-of-the-art baselines on CUB-200-2011, Cars-196, FGVC-Aircraft, and iNaturalist Aves on zero-shot image retrieval.",
       "url": "https://shubhangb97.github.io/saga/",
       "image": "https://shubhangb97.github.io/saga/img/teaser.png",
-      "sameAs": "https://arxiv.org/abs/2606.15134",
+      "sameAs": [
+        "https://openreview.net/forum?id=JddD3RHEz2",
+        "https://neurips.cc/virtual/2026/poster/153671",
+        "https://arxiv.org/abs/2606.15134"
+      ],
       "identifier": "arXiv:2606.15134",
       "keywords": "deep metric learning, image retrieval, multimodal large language models, GRPO, representation learning, vision encoder"
     }
@@ -770,7 +1101,8 @@
                 <a href="#results">Results</a>
                 <a href="#gallery">Gallery</a>
                 <a href="#bibtex">BibTeX</a>
-                <a class="nav-cta" href="https://arxiv.org/abs/2606.15134" target="_blank" rel="noopener">Paper</a>
+                <a class="nav-cta" href="https://openreview.net/pdf?id=JddD3RHEz2" target="_blank"
+                    rel="noopener">Paper</a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
                     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -797,7 +1129,8 @@
     <header class="hero" id="top">
         <div class="wrap">
             <span class="badge">NeurIPS 2026</span>
-            <h1>Beyond Scalar Distances:<br><span class="grad">Semantic Attribute Gradients</span> from Frozen MLLMs</h1>
+            <h1>Beyond Scalar Distances: <span class="grad">Semantic Attribute Gradients</span> from Frozen MLLMs for
+                Visual Embeddings</h1>
             <p class="subtitle">Turning a frozen multimodal LLM into a training-time supervisor that teaches a vision
                 encoder the fine-grained attributes that matter for zero-shot retrieval.</p>
 
@@ -810,7 +1143,7 @@
                     Urbana-Champaign</a> &nbsp;&middot;&nbsp; <sup>&#42;</sup>&nbsp;Equal contribution</p>
 
             <div class="venue-row">
-                <a class="venue" href="https://arxiv.org/abs/2606.15134" target="_blank" rel="noopener"
+                <a class="venue" href="https://neurips.cc/virtual/2026/poster/153671" target="_blank" rel="noopener"
                     title="NeurIPS 2026">
                     <img src="./img/neurips_logo.png" alt="NeurIPS logo">
                     <span class="v-text">
@@ -825,7 +1158,8 @@
             </div>
 
             <div class="btn-row">
-                <a class="btn btn-primary" href="https://arxiv.org/pdf/2606.15134" target="_blank" rel="noopener">
+                <a class="btn btn-primary" href="https://openreview.net/pdf?id=JddD3RHEz2" target="_blank"
+                    rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -834,13 +1168,23 @@
                     </svg>
                     Paper (PDF)
                 </a>
-                <a class="btn btn-ghost" href="https://arxiv.org/abs/2606.15134" target="_blank" rel="noopener">
+                <a class="btn btn-ghost" href="https://neurips.cc/virtual/2026/poster/153671" target="_blank"
+                    rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg>
-                    arXiv
+                    NeurIPS page
+                </a>
+                <a class="btn btn-ghost" href="./SAGA_poster.pdf" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="13" rx="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    Poster
                 </a>
                 <a class="btn btn-ghost" href="#bibtex">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -853,15 +1197,59 @@
             </div>
         </div>
 
-        <!-- Teaser -->
+        <!-- The pair: two birds, one table -->
         <div class="wrap teaser-wrap reveal">
             <figure class="fig">
-                <img src="./img/teaser.png" alt="SAGA teaser: class-label scalar supervision vs MLLM attribute-resolved supervision for an Indigo Bunting and a Blue Grosbeak">
+                <div class="pair-grid">
+                    <div class="birds">
+                        <div class="bird">
+                            <img src="./img/bird1.jpg" alt="An Indigo Bunting: solid deep-blue plumage and wings">
+                            <span>Indigo Bunting</span>
+                        </div>
+                        <div class="bird">
+                            <img src="./img/bird2.jpg" alt="A Blue Grosbeak: deep-blue plumage with orange wing bars">
+                            <span>Blue Grosbeak</span>
+                        </div>
+                    </div>
+                    <div class="attr-scroll">
+                        <table class="attr">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Attribute</th>
+                                    <th scope="col">Indigo<br>Bunting</th>
+                                    <th scope="col">Blue<br>Grosbeak</th>
+                                    <th scope="col" class="sup">Class-label<br>supervision</th>
+                                    <th scope="col" class="sup">MLLM<br>supervision</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Plumage</th>
+                                    <td>Blue</td>
+                                    <td>Blue</td>
+                                    <td class="v diff" rowspan="3">different</td>
+                                    <td class="v match">match</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Leg color</th>
+                                    <td>Gray</td>
+                                    <td>Gray</td>
+                                    <td class="v match">match</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Wing pattern</th>
+                                    <td>Solid blue</td>
+                                    <td>Orange wing bars</td>
+                                    <td class="v diff">different</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
                 <figcaption><b>Class labels reduce supervision to a scalar; an MLLM resolves it into attributes.</b>
-                    An Indigo Bunting and a Blue Grosbeak share deep-blue plumage and gray legs and differ only in their
-                    wing pattern. A class-label loss collapses this to a single "different," pushing every embedding
-                    dimension apart. A frozen MLLM instead names which attributes match and which differ before reaching
-                    its verdict — and SAGA turns that into a learning signal for the encoder.</figcaption>
+                    These two species differ only in wing pattern. A class label says just "different" for the whole
+                    pair. A frozen MLLM says which attributes match and which one differs, and SAGA turns that into
+                    the encoder's training signal.</figcaption>
             </figure>
         </div>
     </header>
@@ -884,60 +1272,126 @@
                 retrieval. The MLLM is frozen throughout and discarded at inference, matching the deployment cost of a
                 metric-learning baseline. SAGA improves Recall@1 by 3 to 6 points over state-of-the-art baselines on
                 CUB-200-2011, Cars-196, FGVC-Aircraft, and iNaturalist Aves on zero-shot image retrieval.</p>
-
-            <div class="tldr">
-                <h3>TL;DR</h3>
-                <p>SAGA replaces the single scalar of class-label metric learning with attribute-resolved supervision
-                    distilled from a frozen MLLM, training a vision encoder whose embeddings capture the fine-grained
-                    attributes that matter for zero-shot retrieval. The MLLM is discarded at inference, so deployment
-                    costs nothing extra.</p>
-            </div>
         </div>
     </section>
 
     <!-- ============ METHOD ============ -->
     <section id="method">
         <div class="wrap reveal">
-            <h2 class="section-title">Method</h2>
-            <p class="lead">The vision encoder emits patch tokens that a <b>frozen</b> MLLM compares pairwise,
-                describing attributes and judging same/different class. Three signals shape the encoder and pooler:</p>
+            <h2 class="section-title">How SAGA works</h2>
+            <p class="lead">The frozen MLLM reads the encoder's tokens for a pair of images, describes their attributes
+                and predicts same or different class. Correct predictions are rewarded, and the gradient flows back
+                through the frozen MLLM into the encoder.</p>
+        </div>
 
-            <div class="method-points">
-                <div class="mp">
-                    <span class="tag">&#8466;_GRPO</span>
-                    <p>Correct same/different verdicts are rewarded via GRPO. The policy gradient flows back through the
-                        frozen backbone, pushing the encoder to expose the discriminative attributes the MLLM relied on.
-                    </p>
-                </div>
-                <div class="mp">
-                    <span class="tag">&#8466;_KL</span>
-                    <p>An attention-alignment loss distills the MLLM's spatial attention into a lightweight pooler, so it
-                        weights attribute-relevant regions rather than spurious cues.</p>
-                </div>
-                <div class="mp">
-                    <span class="tag">&#8466;_DML</span>
-                    <p>A standard deep-metric-learning loss shapes the pooled embedding geometry for nearest-neighbour
-                        retrieval.</p>
+        <div class="wrap wide reveal">
+            <div class="method-grid">
+                <figure class="fig method-fig">
+                    <svg class="method-svg" id="methodSvg" viewBox="0 0 2200 1596" role="img"
+                        aria-label="SAGA training pipeline. The vision encoder turns two images into patch tokens. A frozen MLLM reads the tokens with a prompt, describes attributes and gives a same or different verdict. Correct verdicts are rewarded with the GRPO loss, whose gradient flows through the frozen MLLM to the encoder. The MLLM's attention supervises the retrieval pooler's attention with a KL loss, and the pooled embeddings are trained with a metric learning loss.">
+                        <defs>
+                            <!-- one mask per step: white = veil stays, black = the part of the figure left in view -->
+                            <mask id="mk1">
+                                <rect width="2200" height="1596" fill="#fff" />
+                                <rect x="44" y="846" width="946" height="704" rx="28" fill="#000" />
+                            </mask>
+                            <mask id="mk2">
+                                <rect width="2200" height="1596" fill="#fff" />
+                                <rect x="50" y="112" width="1468" height="456" rx="28" fill="#000" />
+                            </mask>
+                            <mask id="mk3">
+                                <rect width="2200" height="1596" fill="#fff" />
+                                <rect x="0" y="0" width="1870" height="96" rx="20" fill="#000" />
+                                <rect x="0" y="40" width="46" height="1104" rx="20" fill="#000" />
+                                <rect x="0" y="1066" width="122" height="78" rx="20" fill="#000" />
+                                <rect x="1800" y="60" width="64" height="90" fill="#000" />
+                                <rect x="1508" y="134" width="650" height="194" rx="28" fill="#000" />
+                            </mask>
+                            <mask id="mk4">
+                                <rect width="2200" height="1596" fill="#fff" />
+                                <rect x="1508" y="334" width="650" height="648" rx="28" fill="#000" />
+                            </mask>
+                            <mask id="mk5">
+                                <rect width="2200" height="1596" fill="#fff" />
+                                <rect x="1022" y="998" width="1150" height="216" rx="28" fill="#000" />
+                            </mask>
+                        </defs>
+
+                        <image href="./img/method.png" x="0" y="0" width="2200" height="1596" />
+
+                        <rect class="veil" data-step="1" width="2200" height="1596" fill="#fff" mask="url(#mk1)" />
+                        <rect class="veil" data-step="2" width="2200" height="1596" fill="#fff" mask="url(#mk2)" />
+                        <rect class="veil" data-step="3" width="2200" height="1596" fill="#fff" mask="url(#mk3)" />
+                        <rect class="veil" data-step="4" width="2200" height="1596" fill="#fff" mask="url(#mk4)" />
+                        <rect class="veil" data-step="5" width="2200" height="1596" fill="#fff" mask="url(#mk5)" />
+
+                        <g class="mbadge" data-step="1" transform="translate(181.5 1106)">
+                            <g class="in">
+                                <circle r="36" /><text>1</text>
+                            </g>
+                        </g>
+                        <g class="mbadge" data-step="2" transform="translate(646.8 496.4)">
+                            <g class="in">
+                                <circle r="36" /><text>2</text>
+                            </g>
+                        </g>
+                        <g class="mbadge" data-step="3" transform="translate(1512.5 122.9)">
+                            <g class="in">
+                                <circle r="36" /><text>3</text>
+                            </g>
+                        </g>
+                        <g class="mbadge" data-step="4" transform="translate(1510.3 650.5)">
+                            <g class="in">
+                                <circle r="36" /><text>4</text>
+                            </g>
+                        </g>
+                        <g class="mbadge" data-step="5" transform="translate(1061.5 1018.2)">
+                            <g class="in">
+                                <circle r="36" /><text>5</text>
+                            </g>
+                        </g>
+                    </svg>
+                </figure>
+
+                <div>
+                    <p class="steps-hint">Hover or tap a step to find it in the figure.</p>
+                    <ol class="steps">
+                        <li data-step="1" tabindex="0">
+                            <span class="n">1</span>
+                            <p><b>Encode</b> each image into patch tokens X<sub>a</sub>, X<sub>b</sub> with the vision
+                                encoder f<sub>&theta;</sub>.</p>
+                        </li>
+                        <li data-step="2" tabindex="0">
+                            <span class="n">2</span>
+                            <p><b>Describe and predict:</b> the frozen MLLM describes each image's attributes from the
+                                tokens and predicts same or different class. G responses are sampled per pair.</p>
+                        </li>
+                        <li data-step="3" tabindex="0">
+                            <span class="n">3</span>
+                            <p><b>Reward</b> correct verdicts with &#8466;<sub>GRPO</sub>. The gradient flows through
+                                the frozen MLLM to the encoder.</p>
+                        </li>
+                        <li data-step="4" tabindex="0">
+                            <span class="n">4</span>
+                            <p><b>Align</b> the pooler's attention &beta; with the MLLM's attention &alpha; on correct
+                                responses, using &#8466;<sub>KL</sub>.</p>
+                        </li>
+                        <li data-step="5" tabindex="0">
+                            <span class="n">5</span>
+                            <p><b>Pool</b> the tokens into embeddings z<sub>a</sub>, z<sub>b</sub> and train them with
+                                a metric loss &#8466;<sub>DML</sub>.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
+        </div>
 
-            <figure class="fig reveal">
-                <img src="./img/method_training.png" loading="lazy"
-                    alt="SAGA training pipeline: vision encoder tokens fed to a frozen MLLM, rewarded with GRPO, with attention alignment and deep metric learning losses">
-                <figcaption><b>Training.</b> Image pairs are encoded into patch tokens and handed to the frozen MLLM,
-                    which describes attributes and outputs a verdict. Correct verdicts (r = 1) earn positive advantage
-                    under GRPO; the gradient reinforces the encoder directions that carry the deciding attributes. In
-                    parallel, the MLLM's attention supervises the retrieval pooler (&#8466;<sub>KL</sub>) and a metric
-                    loss (&#8466;<sub>DML</sub>) organizes the embedding space.</figcaption>
-            </figure>
-
-            <figure class="fig reveal" style="margin-top:18px;">
-                <img src="./img/inference.png" loading="lazy"
-                    alt="SAGA inference pipeline: image to vision encoder to pooler to embedding, then cosine similarity for top-K retrieval">
-                <figcaption><b>Inference.</b> The MLLM is discarded. Only the trained vision encoder and pooler remain —
-                    an image maps to a single embedding and retrieval is plain cosine nearest-neighbour search, matching
-                    the deployment cost of any standard metric-learning pipeline.</figcaption>
-            </figure>
+        <div class="wrap reveal">
+            <ul class="pills">
+                <li>Only class labels</li>
+                <li>No attribute annotations</li>
+                <li>MLLM discarded at inference</li>
+            </ul>
         </div>
     </section>
 
@@ -960,7 +1414,7 @@
                 </div>
                 <div class="stat">
                     <div class="num">0&times;</div>
-                    <div class="lbl">Extra inference cost — the MLLM is discarded</div>
+                    <div class="lbl">Extra inference cost: the MLLM is discarded</div>
                 </div>
             </div>
 
@@ -1016,6 +1470,24 @@
             <p class="tbl-note">Recall@1, Recall@4 (%) and Normalized Mutual Information (NMI, ∈ [0,1]). iNat-Aves is our
                 bird subset of iNaturalist-2021. SAGA values are means over 3 seeds. Best per column in the highlighted
                 row.</p>
+
+            <h3 class="sub-title">What helps?</h3>
+            <div class="gain" role="img"
+                aria-label="Recall@1 on CUB-200: the Potential Field baseline scores 81.6. Adding the GRPO attribute-reasoning loss gives plus 5.4, and adding the attention-alignment loss gives plus 0.9, for 87.9 with full SAGA.">
+                <div class="gain-end base"><span>Potential Field</span><b>81.6</b></div>
+                <div class="gain-bar">
+                    <div class="seg grpo" style="flex:5.4"
+                        title="GRPO attribute-reasoning loss: 81.6 to 87.0 (+5.4)">+5.4</div>
+                    <div class="seg kl" style="flex:.9" title="Attention-alignment loss: 87.0 to 87.9 (+0.9)">+0.9
+                    </div>
+                </div>
+                <div class="gain-end saga"><span>SAGA</span><b>87.9</b></div>
+            </div>
+            <ul class="gain-legend">
+                <li><i class="k-grpo"></i>GRPO attribute-reasoning loss &#8466;<sub>GRPO</sub></li>
+                <li><i class="k-kl"></i>Attention-alignment loss &#8466;<sub>KL</sub></li>
+            </ul>
+            <p class="tbl-note">Recall@1 (%) on CUB-200, adding each loss to the Potential Field baseline.</p>
         </div>
     </section>
 
@@ -1059,12 +1531,13 @@
                     </svg>
                     <span id="copyLabel">Copy</span>
                 </button>
-                <pre id="bibtex">@article{bhatnagar2026saga,
-    title   = {Beyond Scalar Distances: Semantic Attribute Gradients
-               from Frozen MLLMs for Visual Embeddings},
-    author  = {Bhatnagar, Shubhang and Baiju, Dheeraj and Ahuja, Narendra},
-    journal = {arXiv preprint arXiv:2606.15134},
-    year    = {2026}
+                <pre id="bibtex">@inproceedings{
+bhatnagar2026beyond,
+title={Beyond Scalar Distances: Semantic Attribute Gradients from Frozen {MLLM}s for Visual Embeddings},
+author={Shubhang Bhatnagar and Dheeraj Baiju and Narendra Ahuja},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=JddD3RHEz2}
 }</pre>
             </div>
         </div>
@@ -1099,6 +1572,39 @@
                 setTimeout(function () { label.textContent = 'Copy'; }, 1600);
             });
         });
+
+        // ---------- Method figure: a step and its part of the figure light up together ----------
+        (function () {
+            const svg = document.getElementById('methodSvg');
+            if (!svg) return;
+            const steps = Array.prototype.slice.call(document.querySelectorAll('ol.steps li'));
+            const marks = Array.prototype.slice.call(svg.querySelectorAll('[data-step]'));
+            let pinned = null;   // set by a click or tap; hover and focus only preview
+
+            function show(n) {
+                svg.classList.toggle('has-active', !!n);
+                marks.forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-step') === n); });
+                steps.forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-step') === n); });
+            }
+
+            function bind(el) {
+                const n = el.getAttribute('data-step');
+                el.addEventListener('mouseenter', function () { show(n); });
+                el.addEventListener('mouseleave', function () { show(pinned); });
+                el.addEventListener('focus', function () { show(n); });
+                el.addEventListener('blur', function () { show(pinned); });
+                el.addEventListener('click', function () {
+                    pinned = pinned === n ? null : n;
+                    show(pinned);
+                });
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+                });
+            }
+
+            steps.forEach(bind);
+            Array.prototype.slice.call(svg.querySelectorAll('.mbadge')).forEach(bind);
+        })();
 
         // ---------- Reveal on scroll ----------
         (function () {
