@@ -171,6 +171,7 @@
             z-index: 50;
             background: color-mix(in srgb, var(--bg) 82%, transparent);
             backdrop-filter: saturate(180%) blur(12px);
+            border-top: 4px solid var(--orange);
             border-bottom: 1px solid var(--border);
         }
 
@@ -1022,15 +1023,20 @@
 
         /* ===================== Footer ===================== */
         footer {
-            border-top: 1px solid var(--border);
-            padding: 30px 0 50px;
-            color: var(--text-faint);
+            border-top: 4px solid var(--orange);
+            background: #13294b;
+            padding: 26px 0 30px;
+            color: rgba(255, 255, 255, .88);
             font-size: .86rem;
             text-align: center;
         }
 
+        footer p {
+            margin: 0;
+        }
+
         footer a {
-            color: var(--text-soft);
+            color: #fff;
         }
 
         /* ===================== Reveal on scroll ===================== */
@@ -1168,14 +1174,13 @@
                     </svg>
                     Paper (PDF)
                 </a>
-                <a class="btn btn-ghost" href="https://neurips.cc/virtual/2026/poster/153671" target="_blank"
-                    rel="noopener">
+                <a class="btn btn-ghost" href="https://arxiv.org/abs/2606.15134" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg>
-                    NeurIPS page
+                    arXiv
                 </a>
                 <a class="btn btn-ghost" href="./SAGA_poster.pdf" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1531,7 +1536,7 @@
                     </svg>
                     <span id="copyLabel">Copy</span>
                 </button>
-                <pre id="bibtex">@inproceedings{
+                <pre id="bibtexCode">@inproceedings{
 bhatnagar2026beyond,
 title={Beyond Scalar Distances: Semantic Attribute Gradients from Frozen {MLLM}s for Visual Embeddings},
 author={Shubhang Bhatnagar and Dheeraj Baiju and Narendra Ahuja},
@@ -1565,7 +1570,7 @@ url={https://openreview.net/forum?id=JddD3RHEz2}
 
         // ---------- Copy BibTeX ----------
         document.getElementById('copyBtn').addEventListener('click', function () {
-            const text = document.getElementById('bibtex').innerText;
+            const text = document.getElementById('bibtexCode').innerText;
             const label = document.getElementById('copyLabel');
             navigator.clipboard.writeText(text).then(function () {
                 label.textContent = 'Copied!';
